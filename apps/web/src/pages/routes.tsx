@@ -1,6 +1,6 @@
 import { redirect, type RouteObject } from 'react-router';
 
-import NotFoundPage from './not-found/not-found.page';
+import NotFoundPage from '~/pages/not-found/not-found.page';
 
 export const RoutePath = {
   HOME: '/',
