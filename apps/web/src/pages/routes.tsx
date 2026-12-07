@@ -1,4 +1,3 @@
-import { routesConfig as accountRoutesConfig } from 'account/routes';
 import { redirect, type RouteObject } from 'react-router';
 
 import NotFoundPage from './not-found/not-found.page';
@@ -6,6 +5,8 @@ import NotFoundPage from './not-found/not-found.page';
 export const RoutePath = {
   HOME: '/',
   ACCOUNT: '/account',
+  LOGIN: '/account/login',
+  REGISTER: '/account/register',
 } as const;
 
 export const routesConfig: RouteObject[] = [
@@ -15,7 +16,20 @@ export const routesConfig: RouteObject[] = [
   },
   {
     path: RoutePath.ACCOUNT,
-    children: accountRoutesConfig,
+    children: [
+      {
+        index: true,
+        loader: () => redirect(RoutePath.LOGIN, 301),
+      },
+      {
+        path: RoutePath.LOGIN,
+        lazy: async () => ({ Component: (await import('~/pages/login/login.page')).default }),
+      },
+      {
+        path: RoutePath.REGISTER,
+        lazy: async () => ({ Component: (await import('~/pages/register/register.page')).default }),
+      },
+    ],
   },
   {
     path: '*',

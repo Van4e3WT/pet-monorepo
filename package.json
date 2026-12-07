@@ -8,10 +8,10 @@
   ],
   "type": "module",
   "scripts": {
-    "start:front": "pn --parallel --filter @apps/account --filter @apps/web-host dev",
-    "build:front": "pn --parallel --filter @apps/account --filter @apps/web-host build",
-    "start:ui": "pn --filter @packages/ui dev",
-    "build:ui": "pn --filter @packages/ui build",
+    "front:start": "pn --filter @apps/web dev",
+    "front:build": "pn --filter @apps/web build",
+    "ui:start": "pn --filter @packages/ui dev",
+    "ui:build": "pn --filter @packages/ui build",
     "lint": "oxlint",
     "format": "oxfmt",
     "format:check": "oxfmt --check"
